@@ -1,0 +1,18 @@
+query CartLinesDiscountsGenerateRunInput {
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          title
+        }
+      }
+      attribute(key: "_globo_option_parent_line_id") {
+        value
+      }
+    }
+  }
+}
